@@ -1,0 +1,108 @@
+//=========================
+// LINE FOLLOWER ROBOT
+// Arduino UNO + L298N + 2 IR Sensors
+//=========================
+
+// IR Sensor Pins
+#define LEFT_SENSOR 2
+#define RIGHT_SENSOR 3
+
+// L298N Motor Driver Pins
+#define ENA 5
+#define IN1 8
+#define IN2 9
+#define ENB 6
+#define IN3 10
+#define IN4 11
+
+// Motor Speed (0-255)
+int motorSpeed = 170;
+
+void setup()
+{
+  pinMode(LEFT_SENSOR, INPUT);
+  pinMode(RIGHT_SENSOR, INPUT);
+
+  pinMode(ENA, OUTPUT);
+  pinMode(IN1, OUTPUT);
+  pinMode(IN2, OUTPUT);
+
+  pinMode(ENB, OUTPUT);
+  pinMode(IN3, OUTPUT);
+  pinMode(IN4, OUTPUT);
+
+  analogWrite(ENA, motorSpeed);
+  analogWrite(ENB, motorSpeed);
+
+  Serial.begin(9600);
+}
+
+void loop()
+{
+  int left = digitalRead(LEFT_SENSOR);
+  int right = digitalRead(RIGHT_SENSOR);
+
+  Serial.print("Left: ");
+  Serial.print(left);
+  Serial.print("  Right: ");
+  Serial.println(right);
+
+  // Assuming:
+  // BLACK LINE = LOW
+  // WHITE SURFACE = HIGH
+
+  if (left == LOW && right == LOW)
+  {
+    forward();
+  }
+  else if (left == LOW && right == HIGH)
+  {
+    turnLeft();
+  }
+  else if (left == HIGH && right == LOW)
+  {
+    turnRight();
+  }
+  else
+  {
+    stopRobot();
+  }
+}
+
+//================ Motor Functions =================
+
+void forward()
+{
+  digitalWrite(IN1, HIGH);
+  digitalWrite(IN2, LOW);
+
+  digitalWrite(IN3, HIGH);
+  digitalWrite(IN4, LOW);
+}
+
+void turnLeft()
+{
+  digitalWrite(IN1, LOW);
+  digitalWrite(IN2, LOW);
+
+  digitalWrite(IN3, HIGH);
+  digitalWrite(IN4, LOW);
+}
+
+void turnRight()
+{
+  digitalWrite(IN1, HIGH);
+  digitalWrite(IN2, LOW);
+
+  digitalWrite(IN3, LOW);
+  digitalWrite(IN4, LOW);
+}
+
+void stopRobot()
+{
+  digitalWrite(IN1, LOW);
+  digitalWrite(IN2, LOW);
+
+  digitalWrite(IN3, LOW);
+  digitalWrite(IN4, LOW);
+}
